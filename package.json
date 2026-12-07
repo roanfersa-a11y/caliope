@@ -1,0 +1,219 @@
+{
+  "name": "caliope",
+  "version": "1.0.7",
+  "description": "Record, cut, and export screen videos on this computer.",
+  "private": true,
+  "license": "ISC",
+  "author": "Roan Ferreira",
+  "productName": "Calíope",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/roanfersa-a11y/caliope.git"
+  },
+  "type": "commonjs",
+  "main": "dist-electron/main/main.js",
+  "scripts": {
+    "postinstall": "node scripts/prepare-ffmpeg.mjs",
+    "dev": "npm run build:main && concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron dist-electron/main/main.js\"",
+    "build:icons": "node scripts/create-app-icons.mjs",
+    "build:main": "tsc -p tsconfig.electron.json",
+    "build:renderer": "vite build",
+    "build": "npm run build:main && npm run build:renderer",
+    "prepare:ffmpeg:mac": "node scripts/prepare-ffmpeg.mjs --all-mac",
+    "prepare:ffmpeg:win": "node scripts/prepare-windows-ffmpeg.mjs",
+    "prepare:mas-profile": "node scripts/prepare-mas-profile.mjs",
+    "verify:ffmpeg": "node scripts/verify-ffmpeg.mjs",
+    "dist": "npm run verify:ffmpeg && npm run build:icons && npm run build && electron-builder",
+    "dist:win": "npm run verify:ffmpeg && npm run build:icons && npm run build && electron-builder --win",
+    "dist:mac": "node scripts/check-mac-signing.mjs && npm run prepare:ffmpeg:mac && npm run verify:ffmpeg && npm run build:icons && npm run build && electron-builder --mac",
+    "dist:mas": "npm run prepare:ffmpeg:mac && npm run prepare:mas-profile && npm run verify:ffmpeg && npm run build:icons && npm run build && electron-builder --mac mas",
+    "dist:mas:dev": "npm run prepare:ffmpeg:mac && npm run verify:ffmpeg && npm run build:icons && npm run build && electron-builder --mac mas-dev",
+    "verify:mac-release": "node scripts/verify-mac-release.mjs",
+    "verify:windows-release": "node scripts/verify-windows-release.mjs",
+    "dist:mac:adhoc": "npm run prepare:ffmpeg:mac && npm run verify:ffmpeg && npm run build:icons && npm run build && electron-builder --mac -c.mac.identity=- -c.mac.forceCodeSigning=false -c.mac.notarize=false",
+    "dist:mac:universal": "node scripts/check-mac-signing.mjs && npm run prepare:ffmpeg:mac && npm run verify:ffmpeg && npm run build:icons && npm run build && electron-builder --mac --universal",
+    "typecheck": "tsc -p tsconfig.electron.json --noEmit && tsc -p tsconfig.renderer.json --noEmit",
+    "test": "vitest run",
+    "test:mcp": "npm run build:main && node scripts/test-mcp-smoke.mjs",
+    "start": "electron dist-electron/main/main.js"
+  },
+  "build": {
+    "appId": "com.roanfersa.caliope",
+    "productName": "Calíope",
+    "copyright": "Copyright (c) 2026 Roan Ferreira",
+    "asar": true,
+    "electronFuses": {
+      "runAsNode": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "afterPack": "scripts/after-pack.cjs",
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**/*",
+      "node_modules/onnxruntime-node/**/*"
+    ],
+    "electronUpdaterCompatibility": ">=2.16",
+    "directories": {
+      "buildResources": "build",
+      "output": "release/${version}"
+    },
+    "files": [
+      "dist-electron/**/*",
+      "dist-renderer/**/*",
+      "package.json",
+      "!node_modules/sharp/**/*",
+      "!node_modules/@img/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "src/renderer/assets/app.png",
+        "to": "app.png"
+      },
+      {
+        "from": "resources/acestep_generate.py",
+        "to": "acestep_generate.py"
+      },
+      {
+        "from": "resources/fonts",
+        "to": "fonts"
+      },
+      {
+        "from": "THIRD_PARTY_NOTICES.md",
+        "to": "THIRD_PARTY_NOTICES.md"
+      },
+      {
+        "from": "FFMPEG_SOURCE_OFFER.md",
+        "to": "FFMPEG_SOURCE_OFFER.md"
+      },
+      {
+        "from": "FFMPEG_MACOS_BUILD_NOTES.md",
+        "to": "FFMPEG_MACOS_BUILD_NOTES.md"
+      },
+      {
+        "from": "FFMPEG_WINDOWS_BUILD_NOTES.md",
+        "to": "FFMPEG_WINDOWS_BUILD_NOTES.md"
+      }
+    ],
+    "artifactName": "Caliope-${version}-${os}-${arch}.${ext}",
+    "mac": {
+      "icon": "build/icon.icns",
+      "forceCodeSigning": true,
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.inherit.plist",
+      "notarize": true,
+      "category": "public.app-category.video",
+      "extendInfo": {
+        "CFBundleDisplayName": "Calíope",
+        "CFBundleName": "Calíope",
+        "ITSAppUsesNonExemptEncryption": false,
+        "LSApplicationCategoryType": "public.app-category.video",
+        "NSCameraUsageDescription": "Calíope uses the camera when recording face camera video.",
+        "NSMicrophoneUsageDescription": "Calíope uses the microphone when recording audio.",
+        "NSScreenCaptureDescription": "Calíope records the selected screen or window."
+      },
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "mas": {
+      "entitlements": "build/entitlements.mas.plist",
+      "entitlementsInherit": "build/entitlements.mas.inherit.plist",
+      "provisioningProfile": "build/mas.provisionprofile",
+      "timestamp": "none",
+      "notarize": false,
+      "hardenedRuntime": false
+    },
+    "masDev": {
+      "entitlements": "build/entitlements.mas.plist",
+      "entitlementsInherit": "build/entitlements.mas.inherit.plist",
+      "notarize": false,
+      "hardenedRuntime": false
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "Caliope-Setup-${version}-${os}-${arch}.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "Caliope-Portable-${version}-${os}-${arch}.${ext}"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "roanfersa-a11y",
+      "repo": "caliope"
+    }
+  },
+  "devDependencies": {
+    "@electron/fuses": "^2.1.3",
+    "@tailwindcss/postcss": "^4.3.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "autoprefixer": "^10.5.2",
+    "concurrently": "^9.2.4",
+    "cross-env": "^10.1.0",
+    "electron": "^43.0.0",
+    "electron-builder": "^26.15.3",
+    "jsdom": "^29.1.1",
+    "postcss": "^8.5.16",
+    "sharp": "0.35.3",
+    "tailwindcss": "^4.3.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.1.2",
+    "vitest": "^4.1.9",
+    "wait-on": "^9.0.10"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
+    "@lobehub/icons": "^5.14.0",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "electron-updater": "^6.8.9",
+    "ffmpeg-static": "5.3.0",
+    "lucide-react": "^1.22.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "wavesurfer.js": "^7.12.8",
+    "zod": "^4.4.3"
+  },
+  "overrides": {
+    "minimatch@3.1.5": {
+      "brace-expansion": "1.1.16"
+    },
+    "minimatch@5.1.9": {
+      "brace-expansion": "2.1.2"
+    },
+    "minimatch@9.0.9": {
+      "brace-expansion": "2.1.2"
+    },
+    "@hono/node-server": "2.0.11",
+    "fast-uri": "3.1.4",
+    "sharp": "0.35.3"
+  }
+}
