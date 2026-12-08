@@ -1,4 +1,4 @@
-/** Shared glossy pink action used for primary creation actions. */
+/** Shared glossy copper action used for primary creation actions. */
 import type { ButtonHTMLAttributes } from "react";
 
 const bubblePattern = [
@@ -47,13 +47,13 @@ export function BubbleActionButton({
   return (
     <button
       {...buttonProps}
-      className={`group relative inline-flex items-center justify-center overflow-hidden border border-pink-200/30 bg-[#ff3192] text-white shadow-[0_0_18px_rgb(255_49_146_/_0.2),0_8px_22px_rgb(0_0_0_/_0.28)] outline-none transition duration-200 hover:scale-[1.01] hover:brightness-110 hover:shadow-[0_0_24px_rgb(255_49_146_/_0.34),0_10px_26px_rgb(0_0_0_/_0.32)] focus-visible:ring-2 focus-visible:ring-pink-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0d] active:scale-[0.99] disabled:pointer-events-none disabled:opacity-45 ${className}`}
+      className={`group relative inline-flex items-center justify-center overflow-hidden border border-[#f6d7b0]/30 bg-[#c47a30] text-[#1a1614] shadow-[0_0_18px_rgb(227_154_74_/_0.22),0_8px_22px_rgb(0_0_0_/_0.28)] outline-none transition duration-200 hover:scale-[1.01] hover:brightness-110 hover:shadow-[0_0_24px_rgb(227_154_74_/_0.34),0_10px_26px_rgb(0_0_0_/_0.32)] focus-visible:ring-2 focus-visible:ring-[#f0c089] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0d] active:scale-[0.99] disabled:pointer-events-none disabled:opacity-45 ${className}`}
       data-bubble-action-button
       type={type}
     >
       <span
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.2)_0%,rgba(255,255,255,0.02)_38%,rgba(177,0,76,0.14)_100%),radial-gradient(ellipse_at_center,rgba(255,76,165,0.92)_0%,rgba(255,42,139,0.96)_60%,rgba(240,37,128,1)_100%)]"
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.22)_0%,rgba(255,255,255,0.02)_38%,rgba(90,48,16,0.18)_100%),radial-gradient(ellipse_at_center,rgba(246,215,176,0.96)_0%,rgba(227,154,74,0.98)_60%,rgba(176,106,36,1)_100%)]"
       />
       <span aria-hidden="true" className="new-project-pixel-viewport absolute inset-0 overflow-hidden">
         <span className="new-project-pixel-belt absolute inset-y-0 left-0 w-[200%]">
@@ -61,7 +61,7 @@ export function BubbleActionButton({
           <PixelPattern copy="second" />
         </span>
       </span>
-      <span className="relative z-10 inline-flex items-center justify-center gap-2 drop-shadow-[0_1px_2px_rgba(112,0,49,0.35)]">
+      <span className="relative z-10 inline-flex items-center justify-center gap-2 drop-shadow-[0_1px_2px_rgba(58,36,18,0.28)]">
         {children}
       </span>
     </button>

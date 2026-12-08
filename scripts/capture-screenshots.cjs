@@ -8,8 +8,7 @@
  * screen-recording permission or real projects needed.
  *
  * Usage:
- *   1. Generate demo media into ./demo-assets (see docs in the repo history
- *      or regenerate any short mp4/m4a files with those names).
+ *   1. npm run docs:demo-media                # synthetic clips in ./demo-assets
  *   2. npx vite --host 127.0.0.1              # dev server on :5173
  *   3. npx electron scripts/capture-screenshots.cjs [launcher recorder editor editor-timeline]
  *

@@ -96,7 +96,7 @@ const clipBaseClassName =
   "group absolute top-[0.15rem] z-[1] inline-flex h-[2.2rem] min-w-0 cursor-move items-center gap-1.5 overflow-hidden rounded-md px-2 text-left text-[0.68rem] font-semibold text-white transition-[left,width] duration-200 ease-out hover:brightness-110 active:cursor-grabbing";
 /**
  * Border colors live in exactly one class per state. With both `border-black/40`
- * and the pink selection border present, Tailwind's stylesheet order let the
+ * and the copper selection border present, Tailwind's stylesheet order let the
  * black border win and selected clips showed no outline at all.
  */
 const idleBorderClassName = "border border-black/40";
@@ -105,7 +105,7 @@ const idleBorderClassName = "border border-black/40";
 const selectedOutlineClassName =
   "z-[2] border-2 border-[#e39a4a] shadow-none after:pointer-events-none after:absolute after:inset-0 after:z-[1] after:rounded-[inherit] after:bg-[#e39a4a]/10 after:content-['']";
 const rangeSelectedOutlineClassName =
-  "outline outline-2 -outline-offset-2 outline-pink-200 shadow-none";
+  "outline outline-2 -outline-offset-2 outline-[#f0c089] shadow-none";
 /** Recording audio that will follow the selected picture through every edit. */
 const linkedOutlineClassName =
   "outline outline-1 -outline-offset-1 outline-dashed outline-[#e39a4a]/80";

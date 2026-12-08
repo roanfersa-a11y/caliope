@@ -1,7 +1,7 @@
 import { Plus } from "lucide-react";
 import { BubbleActionButton } from "../BubbleActionButton";
 
-/** Primary Home action: a scalable glossy pink button with halftone edge light. */
+/** Primary Home action: a scalable glossy copper button with halftone edge light. */
 export function NewProjectButton(props: {
   disabled: boolean;
   onClick: () => void;

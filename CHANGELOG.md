@@ -8,4 +8,4 @@ Primeira publicação como Calíope.
 - Atualizações e o botão de contato apontam para `roanfersa-a11y/caliope`.
 - A verificação de assinatura no macOS usa `CALIOPE_MAC_TEAM_ID` e não traz mais um Team ID fixo.
 - O fallback do FFmpeg no Windows baixa o binário da release desta conta.
-- A marca e o acento da interface passam a ser cobre, no lugar do rosa anterior.
+- A marca e o acento da interface são cobre.

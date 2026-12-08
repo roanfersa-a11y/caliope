@@ -50,8 +50,8 @@ const sourceThumbnail = (() => {
 const recentProjects = [
   {
     id: "demo",
-    name: "Product Demo",
-    rootPath: "~/Videos/Caliope/product-demo",
+    name: "Demo do produto",
+    rootPath: "~/Videos/Caliope/demo-do-produto",
     status: "complete",
     durationMs: 20_000,
     updatedAt: iso(12),
@@ -61,8 +61,8 @@ const recentProjects = [
   },
   {
     id: "onboarding",
-    name: "Onboarding Walkthrough",
-    rootPath: "~/Videos/Caliope/onboarding-walkthrough",
+    name: "Tour do painel",
+    rootPath: "~/Videos/Caliope/tour-do-painel",
     status: "complete",
     durationMs: 154_000,
     updatedAt: iso(60 * 26),
@@ -72,8 +72,8 @@ const recentProjects = [
   },
   {
     id: "bug-repro",
-    name: "Bug Repro for #42",
-    rootPath: "~/Videos/Caliope/bug-repro-42",
+    name: "Reproduzindo o bug #42",
+    rootPath: "~/Videos/Caliope/bug-42",
     status: "complete",
     durationMs: 47_000,
     updatedAt: iso(60 * 49),
@@ -87,7 +87,7 @@ const demoProject = {
   schemaVersion: 1,
   appVersion: "1.1.1",
   id: "demo",
-  name: "Product Demo",
+  name: "Demo do produto",
   createdAt: iso(90),
   updatedAt: iso(12),
   status: "complete",
@@ -101,7 +101,7 @@ const demoProject = {
   startedAt: iso(90),
   stoppedAt: iso(88),
   error: null,
-  rootPath: "~/Videos/Caliope/product-demo",
+  rootPath: "~/Videos/Caliope/demo-do-produto",
   mediaUrls: {}
 };
 
@@ -149,11 +149,13 @@ const demoEditorState = {
     ],
     speedEffects: [{ id: "speed-1", start: 14, end: 17, rate: 2 }],
     subtitles: [
-      { id: "sub-1", start: 0.4, end: 2.6, text: "Welcome to Calíope" },
-      { id: "sub-2", start: 2.8, end: 5.4, text: "Record your screen, camera and audio" },
-      { id: "sub-3", start: 5.6, end: 8.8, text: "Then polish everything on the timeline" }
+      { id: "sub-1", start: 0.4, end: 2.6, text: "Este é o relatório da semana" },
+      { id: "sub-2", start: 2.8, end: 5.4, text: "As visitas cresceram 12% em sete dias" },
+      { id: "sub-3", start: 5.6, end: 8.8, text: "Um clique e o PDF sai pronto" },
+      { id: "sub-4", start: 12.4, end: 15.2, text: "Agora o código que gera o relatório" },
+      { id: "sub-5", start: 15.6, end: 19.4, text: "E os testes passando no terminal" }
     ],
-    subtitleLanguage: "english",
+    subtitleLanguage: "portuguese",
     subtitleStyle: "karaoke",
     layoutMode: "bubble",
     backgroundStyle: "gradient-3",
@@ -199,6 +201,7 @@ const api = {
       cohereLanguage: "en",
       encryptionAvailable: true
     }),
+    reveal: async () => null,
     update: async () => api.providers.get()
   },
   stt: {
@@ -223,6 +226,13 @@ const api = {
     cancel: async () => true,
     onSetupProgress: () => () => undefined,
     onGenerateProgress: () => () => undefined
+  },
+  claude: {
+    send: async () => [],
+    cancel: async () => true,
+    reset: async () => true,
+    getHistory: async () => [],
+    onUpdate: () => () => undefined
   },
   gemini: {
     send: async () => [],
@@ -268,7 +278,8 @@ const api = {
     delete: async () => true,
     removeFromRecent: async () => true,
     discard: async () => true,
-    create: async () => demoProject
+    create: async () => demoProject,
+    rename: async () => demoProject
   },
   recording: {
     start: async () => demoProject,
@@ -291,6 +302,7 @@ const api = {
   },
   editor: {
     importMedia: async () => [],
+    importMediaPaths: async () => [],
     removeImportedMedia: async () => true,
     loadProjectState: async () => demoEditorState,
     saveProjectState: async () => demoEditorState,

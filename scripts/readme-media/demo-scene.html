@@ -1,0 +1,245 @@
+<!doctype html>
+<!--
+  Synthetic "screen recordings" used as demo media for the README captures.
+  Nothing here is a real person, product, or screen: scripts/readme-media/
+  create-demo-media.cjs calls window.renderAt(seconds) frame by frame and
+  encodes the frames with FFmpeg. Select the scene with ?scene=dashboard|code.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; font-family: -apple-system, "Inter", "Segoe UI", sans-serif; }
+  body { background: radial-gradient(120% 140% at 10% 0%, #3b2a1e 0%, #1d1713 45%, #0f0c0a 100%); }
+  .scene { display: none; position: absolute; inset: 0; }
+  .menubar { height: 26px; background: rgb(20 16 13 / 0.85); color: #d8cfc7; font-size: 12px; display: flex; align-items: center; gap: 18px; padding: 0 14px; }
+  .menubar b { font-weight: 700; }
+  .menubar .right { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .window { position: absolute; left: 70px; top: 56px; width: 1140px; height: 630px; border-radius: 14px; overflow: hidden; background: #f7f5f2; box-shadow: 0 40px 90px rgb(0 0 0 / 0.55); }
+  .titlebar { height: 38px; background: #ece8e3; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-bottom: 1px solid #ddd6ce; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .titlebar .url { margin-left: 18px; flex: 1; height: 24px; background: #fff; border-radius: 7px; font-size: 12px; color: #7a7068; display: flex; align-items: center; padding: 0 12px; }
+  .app { display: grid; grid-template-columns: 190px 1fr; height: calc(100% - 38px); }
+  .side { background: #1f2430; color: #c7cdd9; padding: 20px 14px; font-size: 13px; }
+  .side .brand { color: #fff; font-weight: 800; font-size: 16px; margin-bottom: 22px; display: flex; gap: 8px; align-items: center; }
+  .side .brand i { width: 22px; height: 22px; border-radius: 7px; background: linear-gradient(135deg, #5eead4, #3b82f6); display: inline-block; }
+  .side .item { padding: 9px 10px; border-radius: 8px; margin-bottom: 4px; }
+  .side .item.on { background: #2e3547; color: #fff; }
+  .main { padding: 22px 26px; color: #1f2430; min-width: 0; overflow: hidden; }
+  .main h1 { font-size: 22px; font-weight: 800; }
+  .main .sub { font-size: 13px; color: #7b8190; margin-top: 4px; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 20px; }
+  .card { background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 0 #e7e3de; }
+  .card .k { font-size: 12px; color: #7b8190; }
+  .card .v { font-size: 26px; font-weight: 800; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .card .d { font-size: 12px; color: #16a34a; margin-top: 4px; }
+  .charts { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; margin-top: 14px; }
+  .panel { background: #fff; border-radius: 12px; padding: 14px 16px; height: 300px; box-shadow: 0 1px 0 #e7e3de; position: relative; }
+  .panel h2 { font-size: 14px; font-weight: 700; }
+  .btn { position: absolute; right: 26px; top: 22px; background: #1f2430; color: #fff; font-size: 13px; font-weight: 700; padding: 10px 16px; border-radius: 9px; }
+  .btn.pressed { background: #3b82f6; transform: scale(0.96); }
+  .toast { position: absolute; right: 26px; bottom: 24px; background: #1f2430; color: #fff; font-size: 13px; padding: 12px 16px; border-radius: 10px; display: flex; gap: 10px; align-items: center; }
+  .toast i { width: 18px; height: 18px; border-radius: 50%; background: #22c55e; display: inline-block; }
+  .cursor { position: absolute; width: 22px; height: 22px; z-index: 50; pointer-events: none; }
+  .ripple { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 3px solid #3b82f6; z-index: 49; }
+
+  .ide { position: absolute; left: 70px; top: 56px; width: 1140px; height: 630px; border-radius: 14px; overflow: hidden; background: #1b1d23; box-shadow: 0 40px 90px rgb(0 0 0 / 0.55); color: #d4d7de; }
+  .ide .titlebar { background: #23262e; border-bottom: 1px solid #2f333d; }
+  .ide .titlebar .name { margin-left: 18px; color: #9aa1ad; font-size: 12px; }
+  .ide .body { display: grid; grid-template-columns: 200px 1fr; height: calc(100% - 38px); }
+  .tree { background: #202329; padding: 14px; font-size: 12.5px; color: #9aa1ad; line-height: 1.9; }
+  .tree .on { color: #fff; background: #2c313b; border-radius: 6px; padding-left: 6px; margin-left: -6px; }
+  .editor { display: grid; grid-template-rows: 1fr 210px; }
+  .code { padding: 16px 18px; font: 14.5px/1.65 "SF Mono", Menlo, Consolas, monospace; white-space: pre; position: relative; }
+  .ln { color: #555b67; display: inline-block; width: 30px; }
+  .kw { color: #c792ea; } .fn { color: #82aaff; } .str { color: #c3e88d; } .cm { color: #697080; } .num { color: #f78c6c; }
+  .caret { display: inline-block; width: 2px; height: 18px; background: #ffcc66; vertical-align: -3px; }
+  .term { background: #15171c; border-top: 1px solid #2f333d; padding: 12px 18px; font: 13.5px/1.7 "SF Mono", Menlo, Consolas, monospace; white-space: pre; color: #b8bec9; }
+  .term .p { color: #5eead4; } .term .ok { color: #22c55e; } .term .dim { color: #697080; }
+</style>
+</head>
+<body>
+<div class="menubar"><b>Pulse</b><span>Arquivo</span><span>Editar</span><span>Ver</span><span>Janela</span><span class="right" id="clock">10:24</span></div>
+
+<section class="scene" id="dashboard">
+  <div class="window">
+    <div class="titlebar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="url">pulse.local/relatorios/semana</span></div>
+    <div class="app">
+      <aside class="side">
+        <div class="brand"><i></i>Pulse</div>
+        <div class="item">Início</div>
+        <div class="item on">Relatórios</div>
+        <div class="item">Clientes</div>
+        <div class="item">Campanhas</div>
+        <div class="item">Ajustes</div>
+      </aside>
+      <main class="main" style="position:relative">
+        <h1>Relatório semanal</h1>
+        <p class="sub">Dados fictícios de demonstração · 1–7 de dezembro</p>
+        <div class="btn" id="exportBtn">Exportar PDF</div>
+        <div class="cards">
+          <div class="card"><div class="k">Visitas</div><div class="v" id="v1">0</div><div class="d">+12,4%</div></div>
+          <div class="card"><div class="k">Cadastros</div><div class="v" id="v2">0</div><div class="d">+8,1%</div></div>
+          <div class="card"><div class="k">Conversão</div><div class="v" id="v3">0%</div><div class="d">+0,6 p.p.</div></div>
+          <div class="card"><div class="k">Receita</div><div class="v" id="v4">R$ 0</div><div class="d">+15,2%</div></div>
+        </div>
+        <div class="charts">
+          <div class="panel"><h2>Visitas por dia</h2><svg id="line" viewBox="0 0 560 250" width="100%" height="250" preserveAspectRatio="none" style="margin-top:10px"></svg></div>
+          <div class="panel"><h2>Origem do tráfego</h2><svg id="bars" viewBox="0 0 340 250" width="100%" height="250" style="margin-top:10px"></svg></div>
+        </div>
+        <div class="toast" id="toast"><i></i>Relatório exportado</div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="code">
+  <div class="ide">
+    <div class="titlebar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="name">pulse — src/report.ts</span></div>
+    <div class="body">
+      <div class="tree">pulse<br>&nbsp;&nbsp;src<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="on">report.ts</span><br>&nbsp;&nbsp;&nbsp;&nbsp;charts.ts<br>&nbsp;&nbsp;&nbsp;&nbsp;export.ts<br>&nbsp;&nbsp;tests<br>&nbsp;&nbsp;package.json<br>&nbsp;&nbsp;README.md</div>
+      <div class="editor"><div class="code" id="codeText"></div><div class="term" id="termText"></div></div>
+    </div>
+  </div>
+</section>
+
+<svg class="cursor" id="cursor" viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.6L20 11z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div class="ripple" id="ripple"></div>
+
+<script>
+  const scene = new URLSearchParams(location.search).get("scene") ?? "dashboard";
+  document.getElementById(scene).style.display = "block";
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const lerp = (a, b, x) => a + (b - a) * x;
+  const fmt = (n) => Math.round(n).toLocaleString("pt-BR");
+
+  // Cursor path: [time, x, y]
+  const cursorPath = scene === "dashboard"
+    ? [[0, 640, 600], [1.2, 520, 260], [3.2, 470, 470], [5.4, 980, 430], [7.2, 1122, 126], [8.4, 1122, 126], [10, 900, 380], [12, 880, 420]]
+    : [[0, 900, 560], [2, 820, 300], [5.2, 760, 360], [8, 700, 600]];
+  const clickAt = scene === "dashboard" ? 7.6 : -1;
+
+  function cursorAt(t) {
+    for (let i = 0; i < cursorPath.length - 1; i++) {
+      const [t0, x0, y0] = cursorPath[i];
+      const [t1, x1, y1] = cursorPath[i + 1];
+      if (t <= t1) { const k = ease((t - t0) / (t1 - t0)); return [lerp(x0, x1, k), lerp(y0, y1, k)]; }
+    }
+    const last = cursorPath[cursorPath.length - 1];
+    return [last[1], last[2]];
+  }
+
+  const days = [3200, 4100, 3800, 5200, 6100, 5600, 7300];
+  const sources = [["Busca", 46, "#3b82f6"], ["Direto", 27, "#5eead4"], ["Social", 18, "#f59e0b"], ["E-mail", 9, "#a78bfa"]];
+
+  function renderDashboard(t) {
+    const k = ease(t / 3);
+    document.getElementById("v1").textContent = fmt(35300 * k);
+    document.getElementById("v2").textContent = fmt(2140 * k);
+    document.getElementById("v3").textContent = (6.1 * k).toFixed(1).replace(".", ",") + "%";
+    document.getElementById("v4").textContent = "R$ " + fmt(48900 * k);
+
+    const line = document.getElementById("line");
+    const w = 540, h = 220, max = 8000;
+    const pts = days.map((d, i) => [10 + (i * w) / (days.length - 1), h - (d / max) * h + 10]);
+    const progress = clamp((t - 1) / 4);
+    const visible = [];
+    const span = progress * (pts.length - 1);
+    for (let i = 0; i < pts.length; i++) {
+      if (i <= span) visible.push(pts[i]);
+      else { const f = span - (i - 1); if (f > 0) visible.push([lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f)]); break; }
+    }
+    const grid = [0, 1, 2, 3].map((g) => `<line x1="10" x2="${w + 10}" y1="${10 + g * 55}" y2="${10 + g * 55}" stroke="#eee9e3"/>`).join("");
+    const path = visible.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
+    const area = visible.length > 1 ? `<path d="${path} L${visible[visible.length - 1][0]} ${h + 10} L10 ${h + 10} Z" fill="#3b82f6" opacity="0.12"/>` : "";
+    const dots = visible.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#3b82f6"/>`).join("");
+    line.innerHTML = grid + area + `<path d="${path}" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linejoin="round"/>` + dots;
+
+    const bars = document.getElementById("bars");
+    bars.innerHTML = sources.map(([name, pct, color], i) => {
+      const grow = ease(clamp((t - 2 - i * 0.35) / 1.4));
+      const bw = (pct / 50) * 200 * grow;
+      const y = 16 + i * 56;
+      return `<text x="0" y="${y + 18}" font-size="13" fill="#4b5262">${name}</text>` +
+        `<rect x="70" y="${y + 2}" width="220" height="24" rx="6" fill="#f1ede8"/>` +
+        `<rect x="70" y="${y + 2}" width="${bw}" height="24" rx="6" fill="${color}"/>` +
+        `<text x="${76 + bw}" y="${y + 19}" font-size="12" font-weight="700" fill="#1f2430" opacity="${grow > 0.6 ? 1 : 0}">${Math.round(pct * grow)}%</text>`;
+    }).join("");
+
+    const pressed = t >= clickAt && t < clickAt + 0.35;
+    document.getElementById("exportBtn").className = pressed ? "btn pressed" : "btn";
+    const toastK = ease((t - clickAt - 0.4) / 0.5);
+    const toast = document.getElementById("toast");
+    toast.style.opacity = toastK;
+    toast.style.transform = `translateY(${(1 - toastK) * 20}px)`;
+  }
+
+  const codeLines = [
+    `<span class="cm">// Gera o relatório semanal a partir das visitas</span>`,
+    `<span class="kw">import</span> { renderChart } <span class="kw">from</span> <span class="str">"./charts"</span>;`,
+    ``,
+    `<span class="kw">export async function</span> <span class="fn">buildReport</span>(days: <span class="fn">Visit</span>[]) {`,
+    `  <span class="kw">const</span> total = days.<span class="fn">reduce</span>((sum, d) => sum + d.count, <span class="num">0</span>);`,
+    `  <span class="kw">const</span> best = days.<span class="fn">toSorted</span>((a, b) => b.count - a.count)[<span class="num">0</span>];`,
+    `  <span class="kw">return</span> {`,
+    `    total,`,
+    `    best: best.date,`,
+    `    chart: <span class="kw">await</span> <span class="fn">renderChart</span>(days),`,
+    `  };`,
+    `}`
+  ];
+  const plain = (html) => html.replace(/<[^>]+>/g, "").replace(/&gt;/g, ">").replace(/&lt;/g, "<");
+  function cutHtml(html, chars) {
+    let out = "", shown = 0, i = 0;
+    while (i < html.length && shown < chars) {
+      if (html[i] === "<") { const end = html.indexOf(">", i); out += html.slice(i, end + 1); i = end + 1; continue; }
+      out += html[i]; shown++; i++;
+    }
+    const open = (out.match(/<span/g) || []).length - (out.match(/<\/span>/g) || []).length;
+    return out + "</span>".repeat(Math.max(0, open));
+  }
+  const termLines = [
+    [4.6, `<span class="p">~/pulse $</span> npm test`],
+    [5.3, `<span class="dim"> RUN  tests/report.test.ts</span>`],
+    [5.9, ` <span class="ok">✓</span> soma as visitas da semana`],
+    [6.3, ` <span class="ok">✓</span> encontra o melhor dia`],
+    [6.8, ` <span class="ok">✓</span> desenha o gráfico`],
+    [7.3, `<span class="ok"> Tests  3 passed (3)</span>`]
+  ];
+
+  function renderCode(t) {
+    const total = codeLines.reduce((n, l) => n + plain(l).length + 1, 0);
+    let budget = Math.floor(total * clamp(t / 4.2));
+    const out = [];
+    for (let i = 0; i < codeLines.length; i++) {
+      const len = plain(codeLines[i]).length;
+      const ln = `<span class="ln">${i + 1}</span>`;
+      if (budget >= len + 1) { out.push(ln + codeLines[i]); budget -= len + 1; continue; }
+      out.push(ln + cutHtml(codeLines[i], budget) + (Math.floor(t * 2) % 2 === 0 || t < 4.2 ? `<span class="caret"></span>` : ""));
+      break;
+    }
+    document.getElementById("codeText").innerHTML = out.join("\n");
+    document.getElementById("termText").innerHTML = termLines.filter(([at]) => t >= at).map(([, l]) => l).join("\n");
+  }
+
+  window.renderAt = (t) => {
+    if (scene === "dashboard") renderDashboard(t); else renderCode(t);
+    const [x, y] = cursorAt(t);
+    const cursor = document.getElementById("cursor");
+    cursor.style.left = `${x}px`;
+    cursor.style.top = `${y}px`;
+    const r = clamp((t - clickAt) / 0.5);
+    const ripple = document.getElementById("ripple");
+    ripple.style.left = `${x}px`;
+    ripple.style.top = `${y}px`;
+    ripple.style.opacity = t >= clickAt && r < 1 ? 1 - r : 0;
+    ripple.style.transform = `scale(${0.5 + r})`;
+    return true;
+  };
+  window.renderAt(0);
+</script>
+</body>
+</html>

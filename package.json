@@ -35,7 +35,10 @@
     "typecheck": "tsc -p tsconfig.electron.json --noEmit && tsc -p tsconfig.renderer.json --noEmit",
     "test": "vitest run",
     "test:mcp": "npm run build:main && node scripts/test-mcp-smoke.mjs",
-    "start": "electron dist-electron/main/main.js"
+    "start": "electron dist-electron/main/main.js",
+    "docs:demo-media": "electron scripts/readme-media/create-demo-media.cjs",
+    "docs:screenshots": "electron scripts/capture-screenshots.cjs",
+    "docs:gifs": "electron scripts/readme-media/capture-gifs.cjs"
   },
   "build": {
     "appId": "com.roanfersa.caliope",

@@ -1,4 +1,4 @@
-"""One-shot ACE-Step v1-3.5B music generation wrapper for Open Video Craft.
+"""One-shot ACE-Step v1-3.5B music generation wrapper for Calíope.
 
 Invoked as:  python acestep_generate.py <job.json>
 

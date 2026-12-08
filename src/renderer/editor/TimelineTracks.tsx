@@ -400,7 +400,7 @@ function TimelineRangeOverlay(props: {
     >
       <div className="relative col-start-2 h-full">
         <div
-          className="absolute inset-y-0 overflow-visible rounded-lg border border-pink-200/90 bg-pink-400/[0.16] shadow-none"
+          className="absolute inset-y-0 overflow-visible rounded-lg border border-[#f0c089]/90 bg-[#e39a4a]/[0.16] shadow-none"
           data-timeline-range-selection
           data-timeline-range-lanes={props.selection.laneIds.join(",")}
           data-timeline-range-dragging={props.selection.dragging ? "true" : "false"}
@@ -411,7 +411,7 @@ function TimelineRangeOverlay(props: {
         >
           {props.selectedCount > 0 ? (
             <span
-              className="absolute left-2 top-2 whitespace-nowrap rounded-md bg-pink-100/95 px-2 py-1 text-[0.58rem] font-bold text-pink-950 shadow-sm"
+              className="absolute left-2 top-2 whitespace-nowrap rounded-md bg-[#f6d7b0]/95 px-2 py-1 text-[0.58rem] font-bold text-[#3a2412] shadow-sm"
               data-timeline-range-count
             >
               {props.selectedCount}{" "}

@@ -65,7 +65,7 @@ export function AppVersionStatus({ className }: AppVersionStatusProps) {
 
       {canInstall ? (
         <button
-          className="relative isolate ml-1 inline-flex shrink-0 overflow-hidden rounded-full border border-white/80 bg-gradient-to-br from-fuchsia-300 via-violet-500 to-fuchsia-600 px-3 py-1.5 text-[0.68rem] font-extrabold text-white shadow-[0_0_0_3px_#08080c,0_0_0_5px_rgb(217_70_239_/_0.34),0_8px_18px_rgb(126_34_206_/_0.42)] transition duration-200 before:absolute before:inset-x-0 before:top-0 before:h-1/2 before:bg-white/30 before:content-[''] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-200/90 disabled:cursor-wait disabled:opacity-50"
+          className="relative isolate ml-1 inline-flex shrink-0 overflow-hidden rounded-full border border-white/80 bg-gradient-to-br from-[#f6d7b0] via-[#e39a4a] to-[#8a4e1c] px-3 py-1.5 text-[0.68rem] font-extrabold text-[#1a1614] shadow-[0_0_0_3px_#08080c,0_0_0_5px_rgb(227_154_74_/_0.34),0_8px_18px_rgb(138_78_28_/_0.42)] transition duration-200 before:absolute before:inset-x-0 before:top-0 before:h-1/2 before:bg-white/30 before:content-[''] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f0c089]/90 disabled:cursor-wait disabled:opacity-50"
           type="button"
           onClick={() => void installUpdate()}
         >

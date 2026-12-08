@@ -414,7 +414,7 @@ describe("persistent effect lanes", () => {
     expect(
       host
         .querySelector('[data-speed-effect-id="speed-1"]')
-        ?.classList.contains("outline-pink-200")
+        ?.classList.contains("outline-[#f0c089]")
     ).toBe(true);
     expect(
       host.querySelector('[data-subtitle-id="subtitle-1"]')?.classList.contains("outline")
@@ -424,7 +424,7 @@ describe("persistent effect lanes", () => {
     ).toBe(false);
   });
 
-  it("shows one pink rectangle without item outlines while the pointer is dragging", () => {
+  it("shows one copper rectangle without item outlines while the pointer is dragging", () => {
     const host = renderTimeline({
       rangeSelection: {
         start: 4,
@@ -440,7 +440,7 @@ describe("persistent effect lanes", () => {
     expect(host.querySelectorAll("[data-timeline-range-selection]")).toHaveLength(1);
     expect(selection?.dataset.timelineRangeLanes).toBe("speed,subtitles");
     expect(selection?.dataset.timelineRangeDragging).toBe("true");
-    expect(selection?.className).toContain("bg-pink-400/[0.16]");
+    expect(selection?.className).toContain("bg-[#e39a4a]/[0.16]");
     // The box must track the pointer exactly, not animate toward it.
     expect(selection?.className).not.toContain("transition");
     expect(selectionFrame?.className).not.toContain("transition");
